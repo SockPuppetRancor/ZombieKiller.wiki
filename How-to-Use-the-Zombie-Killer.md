@@ -1,0 +1,3 @@
+On occasion, old tests that aren't actually running anymore will be treated as forever running, adding to the count of running tests tallied at the top of the Blazemeter UI.  This total is the only hint they exist, as they usually cannot be found in the UI.  We shall refer to these as "zombie" tests.
+
+These tests can easily be individually killed via API calls, but in some rare cases, there may be a couple hundred or more zombies to kill.  That would be far too daunting of a manual process, so the Zombie Killer will find all zombies for you, then with your permission, automatically kill them all in one full swoop.  
