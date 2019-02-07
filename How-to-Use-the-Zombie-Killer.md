@@ -10,9 +10,12 @@ All of this happens automatically; you only need to tell it which workspace you 
 * This program was written in Python 3, so make sure to install it, instead of trying to run it in Python 2.
 * The following libraries must be installed (via `pip`):
     * `requests`
+    * `requests-auth`
     * `logging`
     * `time`
     * `re`
+    * `os`
+    * `json`
 * In the same directory `zombie_tests.py` resides in, there must be a file named `api-key.json` which includes your Blazemeter API key and secret key.  You may use the sample `api-key.json` file included, in which case, simply enter your keys within the respective quotes " ". 
 
 ## How to Use It:
