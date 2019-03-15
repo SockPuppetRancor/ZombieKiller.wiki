@@ -16,27 +16,24 @@ All of this happens automatically; you only need to tell it which workspace you 
     * `re`
     * `os`
     * `json`
+    * 'pyqt5'
 * In the same directory `zombie_tests.py` resides in, there must be a file named `api-key.json` which includes your Blazemeter API key and secret key.  You may use the sample `api-key.json` file included, in which case, simply enter your keys within the respective quotes " ". 
 
 ## How to Use It:
-1. Run `zombie_tests.py`.
-2. At the prompt, enter the ID of the workspace that has zombie tests running in it.
-3. The script will check all running tests, then identify which running tests which haven't been updated within the last week's worth of time -- these are clearly zombies.  It will then show you:
-   * Which zombies have Master IDs.
-   * Which Session IDs are associated with those Master IDs (which will be killed when the masters are killed).
-   * Which zombie Session IDs have no Master ID associations.
+1. Run `GUI.py`.
+2. When prompted, enter the ID of the workspace that has zombie tests running in it.
+3. The app will check all running tests, then identify which running tests which haven't been updated within the last week's worth of time -- these are clearly zombies.  It will then show you:
+   * How many zombies have Master IDs.
+   * How many Session IDs are associated with those Master IDs (which will be killed when the masters are killed).
+   * How many zombie Session IDs have no Master ID associations.
 
-(**Note:** These lists may be a bit too long to reasonably review in the terminal. Don't worry -- these are captured in the log!)
-
-4. You're now given a total of zombies and prompted to continue or not.  **This is the point of no return**, so make sure you're certain you're ready to kill all tests listed before responding "yes"!  Type "no" to safely abort. Before deciding, check the active sessions in the UI and verify that the zombie total matches your expectations. 
+4. You're now given a total of zombies and prompted to continue or not.  **This is the point of no return**, so make sure you're certain you're ready to kill all tests listed before clicking "yes"!  Click "no" to restart the app from the beginning, or "exit" to quit. 
 5. The program will now kill all tests previously listed, displaying each one at a time.
     * It will first kill all zombies with Master IDs via the masters terminate API.
     * It will then kill all zombies which have Session IDs, but no Master IDs, via the sessions terminate API.
-6. Some tests may fail to terminate, especially if R&D needs to terminate them from the database.  These failures will not only be shown in the output, but recorded in the log as well.
-7. You're done!  Go back and refresh the UI.  You should now see a much more reasonable active tests count!
+6. Some tests may fail to terminate, especially if R&D needs to terminate them from the database.  
+7. You're done!  Go back and refresh the Blazemeter UI.  You should now see a much more reasonable active tests count!
 
 ## Problems?
-* A log file will be created in the same directory `zombie_tests.py` resides in each time it runs.  The filename will be "zombie_tests" followed by the time of the run (in epoch time format) with a `.log` extension.  This log should capture any errors encountered.
 * Verify your API keys in `api-key.json`!
-* For any kill commands that failed, check the responses captured in the log.  A 404 "Report not found" error  means the zombie must be killed by R&D.
-* If the script doesn't find any Master IDs or Session IDs belonging to zombies, then the list returned will be empty: `[ ]`. 
+* For any kill commands that failed, check the responses captured in the terminal.  These zombies must be killed by R&D.
